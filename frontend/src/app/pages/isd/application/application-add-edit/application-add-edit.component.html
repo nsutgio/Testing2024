@@ -1,0 +1,798 @@
+<div class="container-fluid">
+    <app-page-title [title]="module" [subTitle]="subModule" [menuLink]="menuLink"/>
+
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-xl-12">
+            <div data-table data-table-rows-per-page="8" class="card">
+                <div class="card-header border-light justify-content-between">
+                    <div class="d-flex gap-2" >
+                        <div class="app-search" id="searchTab">
+                            <h4 class="p-0 m-0 fw-bold">Application Details</h4>
+                         </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2" >
+
+                        <button [routerLink]="['/'+menuLink+'/create']" type="button" class="btn btn-primary fw-bold" id="addUserButtonTab">
+                            <ng-icon name="tablerPlus" class="ps-0 pe-3 fw-bold"></ng-icon>Create {{module.length > 20 ? moduleShortCut : module}}
+                        </button>
+                        <!--                        <button type="button" (click)="startTour()" class="btn btn-primary">Start Tour</button>-->
+                    </div>
+                </div>
+                <div class="card-body col-xl-12">
+                    <form class="row g-3 needs-validation" novalidate (ngSubmit)="validSubmit()"
+                          [formGroup]="validationForm">
+                        <div class="row">
+                            <ul ngbNav #colorBorderNav="ngbNav" [activeId]="1"
+                                class="nav nav-tabs nav-justified nav-bordered nav-bordered-primary mb-3">
+                                <li [ngbNavItem]="1">
+                                    <a href="javascript:void(0);" ngbNavLink>
+                                        <ng-icon name="tablerUserCircle" class="fs-lg me-md-1 align-middle d-inline-flex"/>
+                                        <span class="d-none d-md-inline-block align-middle">Basic Info.</span>
+                                    </a>
+                                    <ng-template ngbNavContent>
+                                        <div class="row">
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="connectionType" class="form-label">Connection Type</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="connectionTypeId"
+                                                            id="connectionType"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Connection Type</option>
+                                                        <option *ngFor="let data of connectionTypes" [value]="data.id">
+                                                            {{ data.description }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="membershipType" class="form-label">Membership Type</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="membershipTypeId"
+                                                            id="membershipType"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Membership Type</option>
+                                                        <option *ngFor="let data of membershipTypes" [value]="data.id">
+                                                            {{ data.description }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3 mt-2">
+                                                <label for="firstName" class="form-label">First Name</label>
+                                                <input type="text" class="form-control" id="firstName" formControlName="firstName"
+                                                       placeholder="Enter First Name"
+                                                       [class]="submit && !form['firstName'].errors ? 'is-valid': submit && form['firstName'].errors ? 'is-invalid' : ''"
+                                                       required/>
+                                                <div class="invalid-feedback">Please provide a valid First name.</div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="middleName" class="form-label">Middle Name</label>
+                                                <input type="text" class="form-control" id="middleName" formControlName="middleName"
+                                                       placeholder="Enter Middle Name"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="lastName" class="form-label">Last Name</label>
+                                                <input type="text" class="form-control" id="lastName" formControlName="lastName"
+                                                       placeholder="Enter Last Name"
+                                                       [class]="submit && !form['firstName'].errors ? 'is-valid': submit && form['lastName'].errors ? 'is-invalid' : ''"
+                                                       required/>
+                                                <div class="invalid-feedback">Please provide a valid Last name.</div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="extensionName" class="form-label">Extension Name</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="extensionId"
+                                                            id="extensionName"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Extension Name</option>
+                                                        <option *ngFor="let data of extensionNames" [value]="data.id">
+                                                            {{ data.description }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="basic-datepicker" class="form-label">Birth Date</label>
+                                                <input type="text" mwlFlatpickr [options]="{ dateFormat: 'Y-m-d',altInput: true, altFormat: 'F j, Y' }" id="basic-datepicker"
+                                                       class="form-control" formControlName="birthDate"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="gender" class="form-label">Gender</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="genderId"
+                                                            id="gender"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Gender</option>
+                                                        <option *ngFor="let data of genders" [value]="data.id">
+                                                            {{ data.description }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="civilStatus" class="form-label">Civil Status</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="civilStatusId"
+                                                            id="gender"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Civil Status</option>
+                                                        <option *ngFor="let data of civilStatuses" [value]="data.id">
+                                                            {{ data.description }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-3 mt-2">
+                                                <label for="contactNo" class="form-label">Contact No.</label>
+                                                <input type="text" class="form-control" id="contactNo" formControlName="contactNo"
+                                                       placeholder="Enter Contact No."/>
+                                            </div>
+                                            <div class="col-md-3 mt-2">
+                                                <label for="contactNo" class="form-label">TIN</label>
+                                                <input type="text" class="form-control" id="tin" formControlName="tin"
+                                                       placeholder="Enter TIN"/>
+                                            </div>
+                                            <div class="col-md-3 mt-2">
+                                                <label for="phoneFaxNo" class="form-label">Phone/Fax No.</label>
+                                                <input type="text" class="form-control" id="phoneFaxNo" formControlName="phoneFaxNo"
+                                                       placeholder="Enter Phone/Fax No."/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="email" class="form-label">Email</label>
+                                                <input type="text" class="form-control" id="email" formControlName="email"
+                                                       placeholder="Enter Email"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="establishmentName" class="form-label">Name of Establishment</label>
+                                                <input type="text" class="form-control" id="establishmentName" formControlName="establishmentName"
+                                                       placeholder="Enter RME/REE"/>
+                                            </div>
+                                            <div class="col-md-3 mt-2">
+                                                <label for="owner" class="form-label">Owner/Lessor</label>
+                                                <input type="text" class="form-control" id="owner" formControlName="owner"
+                                                       placeholder="Enter Owner/Lessor"/>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-3 mt-2">
+                                                <label for="membershipType" class="form-label">Applicant Picture</label>
+                                                <div class="app-search">
+                                                    <div class="d-grid gap-1">
+                                                        <img *ngIf="applicantPicture" [src]="applicantPicture" class="img-fluid">
+
+                                                        <button type="button" (click)="takePicture()" class="btn btn-primary fw-bold" id="addUserButtonTab">
+                                                            <ng-icon name="tablerCamera" class="ps-0 pe-3 fw-bold"></ng-icon>{{applicantPicture ? 'Retake Picture' : 'Take Picture'}}
+                                                        </button>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 mt-2">
+                                                <label for="membershipType" class="form-label">Applicant Signature</label>
+                                                <div class="app-search">
+                                                    <div class="d-grid gap-1">
+                                                        <img *ngIf="applicantSignature" [src]="applicantSignature" class="img-fluid">
+
+                                                        <button type="button" (click)="takeSignature()" class="btn btn-primary fw-bold" id="addUserButtonTab">
+                                                            <ng-icon name="tablerSignature" class="ps-0 pe-3 fw-bold"></ng-icon>{{applicantSignature ? 'Edit Signature' : 'Add Signature'}}
+                                                        </button>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </ng-template>
+                                </li>
+                                <li [ngbNavItem]="2">
+                                    <a href="javascript:void(0);" ngbNavLink>
+                                        <ng-icon name="tablerHome" class="fs-lg me-md-1 align-middle d-inline-flex"/>
+                                        <span class="d-none d-md-inline-block align-middle">Address Info.</span>
+                                    </a>
+                                    <ng-template ngbNavContent>
+                                        <div class="row">
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="houseNo" class="form-label">House No.</label>
+                                                <input type="text" class="form-control" id="houseNo" formControlName="houseNo"
+                                                       placeholder="Enter House No."/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="blockNo" class="form-label">Block No.</label>
+                                                <input type="text" class="form-control" id="blockNo" formControlName="blockNo"
+                                                       placeholder="Enter Block No."/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="lotNo" class="form-label">Lot No.</label>
+                                                <input type="text" class="form-control" id="lotNo" formControlName="lotNo"
+                                                       placeholder="Enter Lot No."/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="street" class="form-label">Street</label>
+                                                <input type="text" class="form-control" id="street" formControlName="street"
+                                                       placeholder="Enter Street"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="town" class="form-label">Town</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="townId"
+                                                            id="town"
+                                                            (ngModelChange)="loadBarangays(townId)"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Town</option>
+                                                        <option *ngFor="let data of towns" [value]="data.id">
+                                                            {{ data.name }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="barangay" class="form-label">Barangay</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="barangayId"
+                                                            [disabled]="townId == 0"
+                                                            id="barangay"
+                                                            (ngModelChange)="loadSitios(barangayId)"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Barangay</option>
+                                                        <option *ngFor="let  data of barangays" [value]="data.id">
+                                                            {{ data.name }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="sitio" class="form-label">Sitio</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="sitioId" [disabled]="barangayId == 0"
+                                                            id="sitio"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Sitio</option>
+                                                        <option *ngFor="let data of sitios" [value]="data.id">
+                                                            {{ data.name }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </ng-template>
+                                </li>
+                                <li [ngbNavItem]="3">
+                                    <a href="javascript:void(0);" ngbNavLink>
+                                        <ng-icon name="tablerConnect" class="fs-lg me-md-1 align-middle d-inline-flex"/>
+                                        <span class="d-none d-md-inline-block align-middle">Connection Info.</span>
+                                    </a>
+                                    <ng-template ngbNavContent>
+                                        <div class="row">
+                                        <div class="col-md-3 mt-2">
+                                            <label for="consumerClass" class="form-label">Consumer Class</label>
+                                            <div class="app-search">
+                                                <select [(ngModel)]="consumerClassId" id="consumerClass" class="form-select form-control my-1 my-md-0" [ngModelOptions]="{standalone: true}">
+                                                    <option disabled value="0">Select Consumer Class</option>
+                                                    <option *ngFor="let data of consumerClasses" [value]="data.id">
+                                                        {{ data.description }}
+                                                    </option>
+                                                </select>
+                                                <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 mt-2">
+                                            <label for="phase" class="form-label">Phase</label>
+                                            <div class="app-search">
+                                                <select [(ngModel)]="phaseId" id="phase" class="form-select form-control my-1 my-md-0" [ngModelOptions]="{standalone: true}">
+                                                    <option disabled value="0">Select Phase</option>
+                                                    <option *ngFor="let data of phases" [value]="data.id">
+                                                        {{ data.description }}
+                                                    </option>
+                                                </select>
+                                                <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3 mt-2">
+                                            <label for="occupancyType" class="form-label">Occupancy Type</label>
+                                            <div class="app-search">
+                                                <select [(ngModel)]="occupancyTypesId" id="occupancyType" class="form-select form-control my-1 my-md-0" [ngModelOptions]="{standalone: true}">
+                                                    <option disabled value="0">Select Occupancy Type</option>
+                                                    <option *ngFor="let data of occupancyTypes" [value]="data.id">
+                                                        {{ data.description }}
+                                                    </option>
+                                                </select>
+                                                <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3 mt-2">
+                                            <label for="buildingStructure" class="form-label">Building Structure</label>
+                                            <div class="app-search">
+                                                <select [(ngModel)]="buildingStructureId" id="buildingStructure" class="form-select form-control my-1 my-md-0" [ngModelOptions]="{standalone: true}">
+                                                    <option disabled value="0">Select Building Structure</option>
+                                                    <option *ngFor="let data of buildingStructures" [value]="data.id">
+                                                        {{ data.description }}
+                                                    </option>
+                                                </select>
+                                                <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                            </div>
+                                        </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="noOfLights" class="form-label">No. of Lights</label>
+                                                <input type="number" class="form-control" id="noOfLights" formControlName="noOfLights"
+                                                       placeholder="Enter No of Lights"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="noOfOutlets" class="form-label">No. of Outlets</label>
+                                                <input type="number" class="form-control" id="noOfOutlets" formControlName="noOfOutlets"
+                                                       placeholder="Enter No. of Outlets"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="noOfSpecialPurposeOutlets" class="form-label">No. of Special Purpose Outlets</label>
+                                                <input type="number" class="form-control" id="noOfSpecialPurposeOutlets" formControlName="noOfSpecialPurposeOutlets"
+                                                       placeholder="Enter No of Special Purpose Outlets"/>
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3 mt-2">
+                                                <label for="accountClassification" class="form-label">Account Classification</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="accountClassificationId" id="accountClassification"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Account Classification</option>
+                                                        <option *ngFor="let data of accountClassifications" [value]="data.id">
+                                                            {{ data.description }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="accountCategory" class="form-label">Account Category</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="accountCategoryId" id="accountCategory"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Account Category</option>
+                                                        <option *ngFor="let data of accountCategories" [value]="data.id">
+                                                            {{ data.description }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="accountType" class="form-label">Account Type</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="accountTypeId" id="accountType"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Account Type</option>
+                                                        <option *ngFor="let data of accountTypes" [value]="data.id">
+                                                            {{ data.description }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="specialProject" class="form-label">Special Project</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="specialProjectId" id="specialProject"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Special Project</option>
+                                                        <option *ngFor="let data of specialProjects" [value]="data.id">
+                                                            {{ data.description }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4 mt-2">
+                                                <label for="checker" class="form-label">Neighbor Consumer</label>
+                                                <div class="input-group">
+                                                    <input type="text" class="form-control"
+                                                           [(ngModel)]="neighborConsumerDetails"
+                                                           [ngModelOptions]="{standalone: true}"
+                                                           placeholder="Select Neighbor Consumer" aria-label="Checker" readonly>
+                                                    <button class="btn btn-success" (click)="browseNeighbor()" type="button"><ng-icon name="tablerSearch" class="ps-0 pe-3 fw-bold"></ng-icon>Browse</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                </li>
+                                <li [ngbNavItem]="4">
+                                    <a href="javascript:void(0);" ngbNavLink>
+                                        <ng-icon name="tablerContract" class="fs-lg me-md-1 align-middle d-inline-flex"/>
+                                        <span class="d-none d-md-inline-block align-middle">Permits & Contracts</span>
+                                    </a>
+                                    <ng-template ngbNavContent>
+                                        <div class="row">
+                                            <h4>Permits</h4>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="occupancyPermitNo" class="form-label">Occupancy Permit No.</label>
+                                                <input type="text" class="form-control" id="occupancyPermitNo" formControlName="occupancyPermitNo"
+                                                       placeholder="Enter Occupancy Permit No."/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="electricalPermitNo" class="form-label">Electrical Permit No.</label>
+                                                <input type="text" class="form-control" id="electricalPermitNo" formControlName="electricalPermitNo"
+                                                       placeholder="Enter Electrical Permit No."
+                                                       [class]="submit && !form['electricalPermitNo'].errors ? 'is-valid': submit && form['electricalPermitNo'].errors ? 'is-invalid' : ''"
+                                                       required/>
+                                                <div class="invalid-feedback">Please provide a valid Electrical Permit No.</div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="fireSafetyInspectionNo" class="form-label">Fire Safety Inspection No.</label>
+                                                <input type="text" class="form-control" id="fireSafetyInspectionNo" formControlName="fireSafetyInspectionNo"
+                                                       placeholder="Enter Fire Safety Inspection No."/>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row mt-3">
+                                            <h4>Requirements</h4>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="certificationNo" class="form-label">Certification from Area Manager No.</label>
+                                                <input type="text" class="form-control" id="certificationNo" formControlName="certificationNo"
+                                                       placeholder="Enter Certification from Area Manager No."/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="evaluationReportNo" class="form-label">RME Evaluation Report No.</label>
+                                                <input type="text" class="form-control" id="evaluationReportNo" formControlName="lastName"
+                                                       placeholder="Enter RME Evaluation Report No."
+                                                       [class]="submit && !form['evaluationReportNo'].errors ? 'is-valid': submit && form['evaluationReportNo'].errors ? 'is-invalid' : ''"
+                                                       required/>
+                                                <div class="invalid-feedback">Please provide a valid RME Evaluation Report No.</div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="basic-datepicker" class="form-label">PMES Date</label>
+                                                <input type="text" mwlFlatpickr [options]="{ dateFormat: 'Y-m-d',altInput: true, altFormat: 'F j, Y'  }" id="basic-datepicker"
+                                                       class="form-control" formControlName="pMOSDate"/>
+                                            </div>
+
+                                        </div>
+                                        <div class="row mt-3">
+                                            <div class="col-md-3 mt-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" formControlName="hasElectricalPlan" value="" id="hasElectricalPlan"/>
+                                                    <label class="form-check-label fw-bold" for="hasElectricalPlan">
+                                                        Has Electrical Plan
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 mt-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" formControlName="hasElectricalCompletion" value="" id="hasElectricalCompletion"/>
+                                                    <label class="form-check-label fw-bold" for="hasElectricalCompletion">
+                                                        Has Electrical Completion
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 mt-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" formControlName="hasPMES" value="" id="hasPMES"/>
+                                                    <label class="form-check-label fw-bold" for="hasPMES">
+                                                        Has Attendance in PMES
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 mt-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" formControlName="hasPictureOfHouse" value="" id="hasPictureOfHouse"/>
+                                                    <label class="form-check-label fw-bold" for="hasPictureOfHouse">
+                                                        Has Picture of house with service entrance together with the owner & RME/REE
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </ng-template>
+                                </li>
+                                <li [ngbNavItem]="5">
+                                    <a href="javascript:void(0);" ngbNavLink>
+                                        <ng-icon name="tablerInfo" class="fs-lg me-md-1 align-middle d-inline-flex"/>
+                                        <span class="d-none d-md-inline-block align-middle">Other Info.</span>
+                                    </a>
+                                    <ng-template ngbNavContent>
+                                        <div class="row">
+                                            <h4>Co-Member</h4>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="representativeFirstName" class="form-label">First Name</label>
+                                                <input type="text" class="form-control" id="representativeFirstName" formControlName="representativeFirstName"
+                                                       placeholder="Enter First Name"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="representativeMiddleName" class="form-label">Middle Name</label>
+                                                <input type="text" class="form-control" id="representativeMiddleName" formControlName="representativeMiddleName"
+                                                       placeholder="Enter Middle Name"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="representativeLastName" class="form-label">Last Name</label>
+                                                <input type="text" class="form-control" id="representativeLastName" formControlName="representativeLastName"
+                                                       placeholder="Enter Last Name"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="repExtension" class="form-label">Extension Name</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="repExtensionId"
+                                                            id="repExtension"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Extension Name</option>
+                                                        <option *ngFor="let data of extensionNames" [value]="data.extID">
+                                                            {{ data.description }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="row mt-3">
+                                            <h4>Representative</h4>
+                                            <div class="col-md-3 mt-2">
+                                                <label for="representativeFirstName" class="form-label">First Name</label>
+                                                <input type="text" class="form-control" id="representativeFirstName" formControlName="representativeFirstName"
+                                                       placeholder="Enter First Name"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="representativeMiddleName" class="form-label">Middle Name</label>
+                                                <input type="text" class="form-control" id="representativeMiddleName" formControlName="representativeMiddleName"
+                                                       placeholder="Enter Middle Name"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="representativeLastName" class="form-label">Last Name</label>
+                                                <input type="text" class="form-control" id="representativeLastName" formControlName="representativeLastName"
+                                                       placeholder="Enter Last Name"/>
+                                            </div>
+
+                                            <div class="col-md-3 mt-2">
+                                                <label for="repExtension" class="form-label">Extension Name</label>
+                                                <div class="app-search">
+                                                    <select [(ngModel)]="repExtensionId"
+                                                            id="repExtension"
+                                                            class="form-select form-control my-1 my-md-0"
+                                                            [ngModelOptions]="{standalone: true}">
+                                                        <option disabled value="0">Select Extension Name</option>
+                                                        <option *ngFor="let data of extensionNames" [value]="data.extID">
+                                                            {{ data.description }}
+                                                        </option>
+                                                    </select>
+                                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <hr/>
+                                        <div class="row mt-3">
+                                            <div class="row d-flex align-items-center ps-3">
+                                                <button class="btn btn-primary btn-icon btn-sm col-auto" (click)="addRelative()" type="button">
+                                                    <ng-icon name="tablerPlus" class="fw-bold"></ng-icon>
+                                                </button>
+                                                <h4 class="col-auto m-0">Relatives</h4>
+                                            </div>
+                                            <div class="row" *ngFor="let relative of applicantRelatives; let i=index">
+                                                <div class="col-md-3 mt-2">
+                                                    <label for="representativeFirstName" class="form-label">First Name</label>
+                                                    <input type="text" class="form-control" id="representativeFirstName"
+                                                           [(ngModel)]="relative.firstName"
+                                                           [ngModelOptions]="{standalone: true}"
+                                                           placeholder="Enter First Name"/>
+                                                </div>
+
+                                                <div class="col-md-2 mt-2">
+                                                    <label for="representativeMiddleName" class="form-label">Middle Name</label>
+                                                    <input type="text" class="form-control" id="representativeMiddleName"
+                                                           [(ngModel)]="relative.middleName"
+                                                           [ngModelOptions]="{standalone: true}"
+                                                           placeholder="Enter Middle Name"/>
+                                                </div>
+
+                                                <div class="col-md-2 mt-2">
+                                                    <label for="representativeLastName" class="form-label">Last Name</label>
+                                                    <input type="text" class="form-control" id="representativeLastName"
+                                                           [(ngModel)]="relative.lastName"
+                                                           [ngModelOptions]="{standalone: true}"
+                                                           placeholder="Enter Last Name"/>
+                                                </div>
+
+                                                <div class="col-md-2 mt-2">
+                                                    <label for="repExtension" class="form-label">Extension Name</label>
+                                                    <div class="app-search">
+                                                        <select [(ngModel)]="relative.extensionName"
+                                                                id="repExtension"
+                                                                class="form-select form-control my-1 my-md-0"
+                                                                [ngModelOptions]="{standalone: true}">
+                                                            <option [value]="{id:0}">Select Extension Name</option>
+                                                            <option *ngFor="let data of extensionNames" [value]="data">
+                                                                {{ data.description }}
+                                                            </option>
+                                                        </select>
+                                                        <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-2 mt-2">
+                                                    <label for="repRelation" class="form-label">Relation</label>
+                                                    <div class="app-search">
+                                                        <select [(ngModel)]="relative.extensionName"
+                                                                [ngModelOptions]="{standalone: true}"
+                                                                id="repRelation"
+                                                                class="form-select form-control my-1 my-md-0"
+                                                                >
+                                                            <option [value]="{id:0}">Select Relation</option>
+                                                            <option *ngFor="let data of relations" [value]="data">
+                                                                {{ data.description }}
+                                                            </option>
+                                                        </select>
+                                                        <ng-icon name="tablerUsers" class="app-search-icon text-muted"></ng-icon>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-1 mt-2 d-flex align-items-center">
+                                                    <button class="btn btn-danger btn-icon btn-sm mt-4" (click)="addRelative()" type="button">
+                                                        <ng-icon name="tablerTrash" class="fw-bold"></ng-icon>
+                                                    </button>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <hr/>
+                                        <div class="row mt-3">
+
+                                            <div class="row d-flex align-items-center ps-3">
+                                                <button class="btn btn-primary btn-icon btn-sm col-auto" (click)="fileInput.click()" type="button">
+                                                    <ng-icon name="tablerPlus" class="fw-bold"></ng-icon>
+                                                </button>
+                                                <h4 class="col-auto m-0">Attachments</h4>
+                                                <input
+                                                    #fileInput
+                                                    type="file"
+                                                    multiple
+                                                    (change)="onFileSelect($event)"
+                                                    style="display: none"
+                                                >
+                                            </div>
+
+                                            <div class="row ps-3">
+                                                <span *ngFor="let file of attachments; let i = index" class="d-flex align-items-center gap-2 ps-4">
+                                                    <ng-icon
+                                                        name="tablerTrash"
+                                                        (click)="removeAttachment(i)"
+                                                        class="fw-bold text-danger cursor-pointer" ></ng-icon>
+                                                    <a class="mb-0" style="cursor: pointer" (click)="openLocalAttachment(file)">{{ file.name }}</a></span>
+                                            </div>
+
+                                        </div>
+                                        <hr/>
+                                        <div class="row mt-3">
+                                            <h4>Signatories</h4>
+                                            <div class="col-md-4 mt-2">
+                                                <label for="checker" class="form-label">Checker</label>
+                                                <div class="input-group">
+                                                    <input type="text" class="form-control"
+                                                           [(ngModel)]="applicationCheckerName"
+                                                           [ngModelOptions]="{standalone: true}"
+                                                           placeholder="Select Checker" aria-label="Checker" readonly>
+                                                    <button class="btn btn-success" (click)="browseSignatory(1)" type="button"><ng-icon name="tablerSearch" class="ps-0 pe-3 fw-bold"></ng-icon>Browse</button>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 mt-2">
+                                                <label for="approvingOfficer" class="form-label">Approving Officer</label>
+                                                <div class="input-group">
+                                                    <input type="text" [(ngModel)]="applicationApprovingOfficerName"
+                                                           [ngModelOptions]="{standalone: true}"
+                                                           class="form-control" placeholder="Select Approving Officer" aria-label="Checker" readonly>
+                                                    <button class="btn btn-success" (click)="browseSignatory(2)" type="button"><ng-icon name="tablerSearch" class="ps-0 pe-3 fw-bold"></ng-icon>Browse</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-3">
+                                            <div class="col-md-4 mt-2">
+                                                <label for="approvingOfficer" class="form-label">Remarks</label>
+                                                <textarea class="form-control" id="example-textarea" rows="5"></textarea>
+                                            </div>
+                                        </div>
+
+
+                                    </ng-template>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content" [ngbNavOutlet]="colorBorderNav">
+
+                            </div>
+                        </div>
+
+                        <hr/>
+
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <button *ngIf="id > 0" [routerLink]="['/'+menuLink, id, 'detail']" type="button" class="btn btn-danger fw-bold me-1" id="addUserButtonTab">
+                                    <ng-icon name="tablerX" class="ps-0 pe-3 fw-bold"></ng-icon>Cancel Edit
+                                </button>
+                                <button class="btn btn-primary ladda-button"
+                                        type="submit"
+                                        [attr.data-style]="loadingStyle"
+                                        [ladda]="formSubmit"
+                                        [style]="loadingStyle">
+                                    <ng-icon *ngIf="!formSubmit" name="tablerCheck" class="ps-0 pe-3 fw-bold"></ng-icon> {{formSubmit ? 'Saving' : 'Save'}} {{module.length > 10 ? moduleShortCut : module}}
+                                </button>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

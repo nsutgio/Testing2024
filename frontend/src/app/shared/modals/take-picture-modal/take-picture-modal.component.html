@@ -1,0 +1,29 @@
+<div class="modal-header">
+    <h4 class="modal-title">{{ title }}</h4>
+    <button type="button" class="btn-close" (click)="close()"></button>
+</div>
+
+<div class="modal-body">
+    <div class="card-header border-light justify-content-between">
+    </div>
+
+    <div class="table-responsive">
+        <div class="camera-wrapper d-flex justify-content-center pagination-boxed align-items-center">
+            <div *ngIf="!capturedImage" class="camera-container">
+                <video #video autoplay playsinline></video>
+            </div>
+
+            <canvas #canvas hidden></canvas>
+
+            <div *ngIf="capturedImage" >
+                <img [src]="capturedImage"  class="preview">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button *ngIf="!capturedImage" class="btn btn-primary" (click)="capture()">Take Picture</button>
+    <button *ngIf="capturedImage" class="btn btn-primary" (click)="confirmImage()">Confirm</button>
+    <button *ngIf="capturedImage" class="btn btn-light" (click)="startCamera()">Retake</button>
+</div>

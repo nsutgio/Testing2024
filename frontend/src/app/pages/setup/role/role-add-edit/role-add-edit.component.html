@@ -1,0 +1,64 @@
+<div class="container-fluid">
+    <app-page-title [title]="module" [subTitle]="subModule" [menuLink]="menuLink"/>
+
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-xl-12">
+
+            <app-ui-card [title]="module + ' Details'">
+                <div class="col-xl-12 p-3" card-body>
+                    <form class="row g-3 needs-validation" novalidate (ngSubmit)="validSubmit()"
+                          [formGroup]="validationForm">
+                        <div class="row">
+                            <div class="col-md-3 mt-2">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" formControlName="name"
+                                       placeholder="Enter Role Name"
+                                       [class]="submit && !form['name'].errors ? 'is-valid': submit && form['name'].errors ? 'is-invalid' : ''"
+                                       required/>
+                                <div class="invalid-feedback">Please provide a valid name.</div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mt-2">
+                                <h4>Modules</h4>
+                                <div class="form-group row ps-2">
+                                    <div class="form-check mt-1" [ngClass]="{'ps-5': !menu.heading}" *ngFor="let menu of menus; let i=index">
+                                        <input class="form-check-input" type="checkbox" [checked]="menu.check" [value]="menu.id" (change)="onCheckboxChange($event)" [id]="'invalidCheck'+i"/>
+                                        <label class="form-check-label fw-bold" [for]="'invalidCheck'+i">
+                                            {{ menu.text }}
+                                        </label>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr/>
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <button *ngIf="id > 0" [routerLink]="['/'+menuLink, id, 'detail']" type="button" class="btn btn-danger fw-bold me-1" id="addUserButtonTab">
+                                    <ng-icon name="tablerX" class="ps-0 pe-3 fw-bold"></ng-icon>Cancel Edit
+                                </button>
+                                <button class="btn btn-primary ladda-button"
+                                        type="submit"
+                                        [attr.data-style]="loadingStyle"
+                                        [ladda]="formSubmit"
+                                        [style]="loadingStyle">
+                                    <ng-icon *ngIf="!formSubmit" name="tablerCheck" class="ps-0 pe-3 fw-bold"></ng-icon> {{formSubmit ? 'Saving' : 'Save'}} {{module}}
+                                </button>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </app-ui-card>
+
+        </div>
+    </div>
+
+</div>

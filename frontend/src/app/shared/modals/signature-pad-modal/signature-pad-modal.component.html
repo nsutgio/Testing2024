@@ -1,0 +1,22 @@
+<div class="modal-header">
+    <h4 class="modal-title">{{ title }}</h4>
+    <button type="button" class="btn-close" (click)="close()"></button>
+</div>
+
+<div class="modal-body">
+    <div class="card-header border-light justify-content-between">
+    </div>
+
+    <div class="table-responsive">
+        <div class="camera-wrapper d-flex justify-content-center pagination-boxed align-items-center">
+            <div class="signature-container">
+                <canvas #canvas class="signature-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-primary" (click)="confirmSignature()">Confirm</button>
+    <button class="btn btn-light" (click)="clear()">Clear</button>
+</div>

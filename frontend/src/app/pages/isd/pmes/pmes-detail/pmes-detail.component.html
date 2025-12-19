@@ -1,0 +1,85 @@
+<div class="container-fluid">
+    <app-page-title [title]="module" [subTitle]="subModule" [menuLink]="menuLink"/>
+
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-xl-12">
+
+            <app-ui-card [title]="module + ' Details'">
+                <div class="col-xl-12 p-3" card-body>
+                    <div class="row ">
+                        <div class="col-sm-6">
+                            <dl class="row col-xl-12 mb-0" >
+                                <dt class="col-sm-4 fw-normal" >First Name</dt>
+                                <dd class="col-sm-8 fw-bold" >{{data?.firstName}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Middle Name</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.middleName || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Last Name</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.lastName}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">House No.</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.houseNo || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Block No.</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.blockNo || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Lot No.</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.lotNo || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Street</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.street || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Sitio</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.sitio?.name || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Barangay</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.barangay?.name || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Town</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.town?.name || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Seminar Date</dt>
+                                <dd class="col-sm-8 fw-bold">{{(data?.pmosDate | date: 'MMMM dd, yyyy hh:mm a')  || 'N/A'}}</dd>
+
+                            </dl>
+                        </div>
+                        <div class="col-sm-6">
+                            <dl class="row col-xl-12 mb-0" >
+
+                                <dd class="col-sm-4 fw-normal">Contact No.</dd>
+                                <dd class="col-sm-8 fw-bold">{{data?.contactNo || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Phone/Fax No.</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.phoneFaxNo || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Email</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.email || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">RME/REE</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.rmeree || 'N/A'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Created On</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.createdAt | date: 'MMMM dd, yyyy hh:mm a'}}</dd>
+
+                                <dt class="col-sm-4 fw-normal">Created By</dt>
+                                <dd class="col-sm-8 fw-bold">{{data?.createdBy?.fullName}}</dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <hr/>
+                    <div class="d-flex justify-content-end">
+                        <button [routerLink]="['/'+menuLink, data?.id, 'edit']" type="button" class="btn btn-primary fw-bold" id="addUserButtonTab">
+                            <ng-icon name="tablerPencil" class="ps-0 pe-3 fw-bold"></ng-icon>Edit {{module.length > 10 ? moduleShortCut : module}}
+                        </button>
+                    </div>
+                </div>
+            </app-ui-card>
+
+        </div>
+    </div>
+</div>

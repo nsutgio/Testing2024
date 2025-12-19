@@ -1,0 +1,109 @@
+<div class="container-fluid">
+    <app-page-title [title]="module" [subTitle]="subModule"/>
+
+    <div class="row">
+        <div class="col-12">
+            <div data-table data-table-rows-per-page="8" class="card">
+                <div class="card-header border-light justify-content-between">
+                    <div class="d-flex gap-2" >
+                        <div class="app-search" id="searchTab">
+                            <input [(ngModel)]="searchText" type="search" class="form-control"
+                                   [placeholder]="'Search '+module">
+                            <lucide-angular [img]="LucideSearch" class="app-search-icon text-muted"/>
+                        </div>
+                        <div class="app-search" id="searchButtonTab">
+                            <button type="button" class="btn btn-success" (click)="onSearchChange()">
+                                <span>Search</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2" >
+                        <button [routerLink]="['/'+menuLink+'/create']" type="button" class="btn btn-primary fw-bold" id="addUserButtonTab">
+                            <ng-icon name="tablerPlus" class="ps-0 pe-3 fw-bold"></ng-icon>Create {{module}}
+                        </button>
+<!--                        <button type="button" (click)="startTour()" class="btn btn-primary">Start Tour</button>-->
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                        <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+                        <tr class="text-uppercase fs-xxs">
+                            <th sortable="name">Full Name</th>
+                            <th sortable="name">Username</th>
+                            <th sortable="role">Position</th>
+                            <th sortable="status">Status</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            @if (total > 0) {
+                                @for ( data of datas; track data.id) {
+                                    <tr [id]="'exploreFeatures'+data.id">
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="avatar avatar-sm d-flex align-items-center justify-content-center bg-light rounded-circle">
+                                                    <ng-icon name="tablerUser" class="fs-4 text-muted"></ng-icon>
+                                                </div>
+                                                <div>
+                                                    <h5 class="fs-base mb-0">{{ data.fullName }}</h5>
+                                                    <p class="text-muted fs-xs mb-0">{{ data.email }}</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>{{ data.username }}</td>
+                                        <td>{{ data.position }}</td>
+                                        <td>
+                    <span class="badge badge-label" [class]="
+                                  !data.enabled ? 'bg-warning-subtle text-warning' : 'bg-success-subtle text-success'
+                                ">
+                              {{ data.enabled ? 'Active' : 'Enactive'}}
+                    </span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex justify-content-center gap-1">
+                                                <a id="viewUserTab" href="javascript:void(0)" [routerLink]="['/' + menuLink, data.id, 'detail']" class="btn btn-light btn-icon btn-sm rounded-circle">
+                                                    <ng-icon name="tablerEye" class="fs-lg"/>
+                                                </a>
+                                                <a id="editUserTab" href="javascript:void(0)" [routerLink]="['/' + menuLink, data.id, 'edit']" class="btn btn-light btn-icon btn-sm rounded-circle">
+                                                    <ng-icon
+                                                        name="tablerEdit" class="fs-lg"/>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            } @else {
+                                <tr class="no-results">
+                                    <td colspan="7" class="text-center text-muted py-3">Nothing found.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer border-0 align-content-center" >
+                    @if (total > 0) {
+                        <div class="d-flex justify-content-center pagination-boxed align-items-center">
+                            <ngb-pagination
+                                [collectionSize]="total"
+                                [(page)]="page"
+                                [pageSize]="pageSize"
+                                [maxSize]="5"
+                                [rotate]="true"
+                                (pageChange)="loadPage()">
+                                <ng-template ngbPaginationPrevious>
+                                    <ng-icon name="tablerChevronLeft"/>
+                                </ng-template>
+                                <ng-template ngbPaginationNext>
+                                    <ng-icon name="tablerChevronRight"/>
+                                </ng-template>
+                            </ngb-pagination>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

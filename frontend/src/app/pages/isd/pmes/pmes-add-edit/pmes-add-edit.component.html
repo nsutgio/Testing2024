@@ -1,0 +1,232 @@
+<div class="container-fluid">
+    <app-page-title [title]="module" [subTitle]="subModule" [menuLink]="menuLink"/>
+
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-xl-12">
+
+            <app-ui-card [title]="module + ' Details'">
+                <div class="col-xl-12 p-3" card-body>
+                    <form class="row g-3 needs-validation" novalidate (ngSubmit)="validSubmit()"
+                          [formGroup]="validationForm">
+                        <div class="row">
+
+                            <div class="col-md-3 mt-2">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="firstName" formControlName="firstName"
+                                       placeholder="Enter First Name"
+                                       [class]="submit && !form['firstName'].errors ? 'is-valid': submit && form['firstName'].errors ? 'is-invalid' : ''"
+                                       required/>
+                                <div class="invalid-feedback">Please provide a valid First name.</div>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="middleName" class="form-label">Middle Name</label>
+                                <input type="text" class="form-control" id="middleName" formControlName="middleName"
+                                       placeholder="Enter Middle Name"/>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" formControlName="lastName"
+                                       placeholder="Enter Last Name"
+                                       [class]="submit && !form['firstName'].errors ? 'is-valid': submit && form['lastName'].errors ? 'is-invalid' : ''"
+                                       required/>
+                                <div class="invalid-feedback">Please provide a valid Last name.</div>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="extensionName" class="form-label">Extension Name</label>
+                                <div class="app-search">
+                                    <select [(ngModel)]="extensionId"
+                                            id="extensionName"
+                                            class="form-select form-control my-1 my-md-0"
+                                            [ngModelOptions]="{standalone: true}">
+                                        <option disabled value="0">Select Extension Name</option>
+                                        <option *ngFor="let data of extensionNames" [value]="data.extID">
+                                            {{ data.description }}
+                                        </option>
+                                    </select>
+                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+
+                            <div class="col-md-3 mt-2">
+                                <label for="houseNo" class="form-label">House No.</label>
+                                <input type="text" class="form-control" id="houseNo" formControlName="houseNo"
+                                       placeholder="Enter House No."/>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="blockNo" class="form-label">Block No.</label>
+                                <input type="text" class="form-control" id="blockNo" formControlName="blockNo"
+                                       placeholder="Enter Block No."/>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="lotNo" class="form-label">Lot No.</label>
+                                <input type="text" class="form-control" id="lotNo" formControlName="lotNo"
+                                       placeholder="Enter Lot No."/>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="street" class="form-label">Street</label>
+                                <input type="text" class="form-control" id="street" formControlName="street"
+                                       placeholder="Enter Street"/>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="town" class="form-label">Town</label>
+                                <div class="app-search">
+                                    <select [(ngModel)]="townId"
+                                            id="town"
+                                            (ngModelChange)="loadBarangays(townId)"
+                                            class="form-select form-control my-1 my-md-0"
+                                            [ngModelOptions]="{standalone: true}">
+                                        <option disabled value="0">Select Town</option>
+                                        <option *ngFor="let town of towns" [value]="town.id">
+                                            {{ town.name }}
+                                        </option>
+                                    </select>
+                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="barangay" class="form-label">Barangay</label>
+                                <div class="app-search">
+                                    <select [(ngModel)]="barangayId"
+                                            [disabled]="townId == 0"
+                                            id="barangay"
+                                            (ngModelChange)="loadSitios(barangayId)"
+                                            class="form-select form-control my-1 my-md-0"
+                                            [ngModelOptions]="{standalone: true}">
+                                        <option disabled value="0">Select Barangay</option>
+                                        <option *ngFor="let  barangay of barangays" [value]="barangay.id">
+                                            {{ barangay.name }}
+                                        </option>
+                                    </select>
+                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="sitio" class="form-label">Sitio</label>
+                                <div class="app-search">
+                                    <select [(ngModel)]="sitioId"
+                                            [disabled]="barangayId == 0"
+                                            id="sitio"
+                                            class="form-select form-control my-1 my-md-0"
+                                            [ngModelOptions]="{standalone: true}">
+                                        <option disabled value="0">Select Sitio</option>
+                                        <option *ngFor="let data of sitios" [value]="data.id">
+                                            {{ data.name }}
+                                        </option>
+                                    </select>
+                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="basic-datepicker" class="form-label">PMES Date</label>
+                                <input type="text" mwlFlatpickr [options]="{ dateFormat: 'F j, Y' }" id="basic-datepicker"
+                                       class="form-control" formControlName="pmosdate"/>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3 mt-2">
+                                <label for="contactNo" class="form-label">Contact No.</label>
+                                <input type="text" class="form-control" id="contactNo" formControlName="contactNo"
+                                       placeholder="Enter Contact No."/>
+                            </div>
+                            <div class="col-md-3 mt-2">
+                                <label for="phoneFaxNo" class="form-label">Phone/Fax No.</label>
+                                <input type="text" class="form-control" id="phoneFaxNo" formControlName="phoneFaxNo"
+                                       placeholder="Enter Phone/Fax No."/>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="text" class="form-control" id="email" formControlName="email"
+                                       placeholder="Enter Email"/>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="rmeree" class="form-label">RME/REE</label>
+                                <input type="text" class="form-control" id="rmeree" formControlName="rmeree"
+                                       placeholder="Enter RME/REE"/>
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-3">
+                            <h4>Representative</h4>
+                            <div class="col-md-3 mt-2">
+                                <label for="representativeFirstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="representativeFirstName" formControlName="representativeFirstName"
+                                       placeholder="Enter First Name"/>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="representativeMiddleName" class="form-label">Middle Name</label>
+                                <input type="text" class="form-control" id="representativeMiddleName" formControlName="representativeMiddleName"
+                                       placeholder="Enter Middle Name"/>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="representativeLastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="representativeLastName" formControlName="representativeLastName"
+                                       placeholder="Enter Last Name"/>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="repExtension" class="form-label">Extension Name</label>
+                                <div class="app-search">
+                                    <select [(ngModel)]="repExtensionId"
+                                            id="repExtension"
+                                            class="form-select form-control my-1 my-md-0"
+                                            [ngModelOptions]="{standalone: true}">
+                                        <option disabled value="0">Select Extension Name</option>
+                                        <option *ngFor="let data of extensionNames" [value]="data.extID">
+                                            {{ data.description }}
+                                        </option>
+                                    </select>
+                                    <ng-icon name="tablerMap" class="app-search-icon text-muted"></ng-icon>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <hr/>
+
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <button *ngIf="id > 0" [routerLink]="['/'+menuLink, id, 'detail']" type="button" class="btn btn-danger fw-bold me-1" id="addUserButtonTab">
+                                    <ng-icon name="tablerX" class="ps-0 pe-3 fw-bold"></ng-icon>Cancel Edit
+                                </button>
+                                <button class="btn btn-primary ladda-button"
+                                        type="submit"
+                                        [attr.data-style]="loadingStyle"
+                                        [ladda]="formSubmit"
+                                        [style]="loadingStyle">
+                                    <ng-icon *ngIf="!formSubmit" name="tablerCheck" class="ps-0 pe-3 fw-bold"></ng-icon> {{formSubmit ? 'Saving' : 'Save'}} {{module.length > 10 ? moduleShortCut : module}}
+                                </button>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </app-ui-card>
+
+        </div>
+    </div>
+
+</div>

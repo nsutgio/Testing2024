@@ -1,0 +1,25 @@
+import { Injectable } from '@angular/core';
+import {HttpClient} from "@angular/common/http";
+import {Observable} from "rxjs";
+import {HttpHeaders} from "@angular/common/http";
+import {environment} from '@/environments/environment';
+
+
+const API_URL = environment.get('baseApiUrl') + '/town';
+
+const httpOptions = {
+  headers: new HttpHeaders({ 'Content-Type': 'application/json' })
+};
+
+@Injectable({
+  providedIn: 'root'
+})
+export class TownService {
+
+    constructor(private http: HttpClient) { }
+
+    list(query = '', areaId = 0): Observable<any> {
+        return this.http.get(API_URL + '/list?query='+query+"&areaId="+areaId);
+    }
+
+}

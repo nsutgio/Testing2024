@@ -1,0 +1,155 @@
+<div class="container-fluid">
+    <app-page-title [title]="module" [subTitle]="subModule" [menuLink]="menuLink"/>
+
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-xl-12">
+
+            <app-ui-card [title]="module + ' Details'">
+                <div class="col-xl-12 p-3" card-body>
+                    <form class="row g-3 needs-validation" novalidate (ngSubmit)="validSubmit()"
+                          [formGroup]="validationform">
+                        <div class="row">
+                            <div class="col-md-3 mt-2 mb-1">
+                                <label for="accountNumber" class="form-label">Link Account Number</label>
+                                <input type="text" class="form-control" id="accountNumber"
+                                       placeholder="Link Account Number"
+                                       formControlName="accountNumber"
+                                       readonly
+                                       />
+                            </div>
+                            <div class="col-md-5 mt-2 mb-1">
+                                <label for="accountNumber" class="form-label"> </label>
+                                <div class="mt-1">
+                                    <button type="button" (click)="openModal()" class="btn btn-success fw-bold me-1" id="addUserButtonTab">
+                                        <ng-icon name="tablerSearch" class="ps-0 pe-3 fw-bold"></ng-icon>Browse User Account
+                                    </button>
+                                    <button *ngIf="validationform.get('accountNumber')?.value" type="button" (click)="unlinkAccountNumber()" class="btn btn-danger fw-bold me-1" id="addUserButtonTab">
+                                        <ng-icon name="tablerUnlink" class="ps-0 pe-3 fw-bold"></ng-icon>Unlink
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3 mt-2">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="firstName" required
+                                       formControlName="firstName"
+                                       [class]="submit && !form['firstName'].errors ? 'is-valid': submit && form['firstName'].errors ? 'is-invalid' : ''"/>
+                                <div class="invalid-feedback">Please provide a valid First Name.</div>
+                            </div>
+                            <div class="col-md-3 mt-2">
+                                <label for="middleName" class="form-label">Middle Name</label>
+                                <input type="text" class="form-control" id="middleName"
+                                       formControlName="middleName"/>
+                            </div>
+                            <div class="col-md-3 mt-2">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="lastName"
+                                       formControlName="lastName" [class]="submit && !form['lastName'].errors ? 'is-valid': submit && form['lastName'].errors ? 'is-invalid' : '' "
+                                       required/>
+                                <div class="invalid-feedback">Please provide a valid Last Name.</div>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                <label for="position" class="form-label">Position</label>
+                                <input type="text" class="form-control" id="position" formControlName="position"
+                                       placeholder="Administrator"
+                                       [class]="submit && !form['position'].errors ? 'is-valid': submit && form['position'].errors ? 'is-invalid' : ''"
+                                       required/>
+                                <div class="invalid-feedback">Please provide a valid position.</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3 mt-2">
+                                <label for="validationCustomUsername" class="form-label">Username</label>
+                                <div class="input-group has-validation">
+                                <span class="input-group-text" id="inputGroupPrepend">
+                                    <ng-icon name="tablerUser" size="14"/>
+                                </span>
+                                    <input type="text" class="form-control" placeholder="Enter Username"
+                                           id="validationCustomUsername" formControlName="username"
+                                           [class]="submit && !form['username'].errors ? 'is-valid': submit && form['username'].errors ? 'is-invalid' : ''"
+                                           aria-describedby="inputGroupPrepend" required/>
+                                    <div class="invalid-feedback">Please choose a username.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mt-2">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-group has-validation">
+                                    <span class="input-group-text" id="inputGroupPrepend"><ng-icon name="tablerLock" size="14"/></span>
+                                    <input type="text" class="form-control" placeholder="Enter Password"
+                                           id="password" formControlName="password"
+                                           [class]="submit && !form['password'].errors ? 'is-valid': submit && form['password'].errors ? 'is-invalid' : ''"
+                                           aria-describedby="inputGroupPrepend" required/>
+                                    <div class="invalid-feedback">Please enter a password.</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 mt-2">
+                                 <label for="area" class="form-label">Area</label>
+                                 <select class="form-select" id="area"
+                                         formControlName="area"
+                                         [class]="submit && !form['area'].errors ? 'is-valid': submit && form['area'].errors ? 'is-invalid' : ''"
+                                         (change)="onAreaChanged($event)"
+                                         required>
+                                     <option selected disabled value="0">Select Area</option>
+                                     <option *ngFor="let area of areas" [value]="area.id">
+                                         {{ area.name }}
+                                     </option>
+                                 </select>
+                                 <div class="invalid-feedback">Please select a valid Area.</div>
+                             </div>
+                            <div class="col-3 mt-2">
+                                <label for="position" class="form-label"> </label>
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" formControlName="enabled" value="" id="invalidCheck"/>
+                                    <label class="form-check-label fw-bold" for="invalidCheck">
+                                        Active
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-12 mt-2">
+                                <h4 class="fw-bold">Roles</h4>
+                                <div class="form-group d-flex flex-wrap">
+                                    <div class="form-check mt-1 col-3" *ngFor="let role of roles; let i=index">
+                                        <input class="form-check-input" type="checkbox" [(ngModel)]="role.checked" [ngModelOptions]="{standalone: true}" [value]="role.checked"  [id]="'invalidCheck'+i"/>
+                                        <label class="form-check-label fw-bold" [for]="'invalidCheck'+i">
+                                            {{ role.name }}
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <hr/>
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <button *ngIf="id > 0" [routerLink]="['/'+menuLink, id, 'detail']" type="button" class="btn btn-danger fw-bold me-1" id="addUserButtonTab">
+                                    <ng-icon name="tablerX" class="ps-0 pe-3 fw-bold"></ng-icon>Cancel Edit
+                                </button>
+                                <button class="btn btn-primary ladda-button"
+                                        type="submit"
+                                        [attr.data-style]="loadingStyle"
+                                        [ladda]="formSubmit"
+                                        [style]="loadingStyle">
+                                    <ng-icon *ngIf="!formSubmit" name="tablerCheck" class="ps-0 pe-3 fw-bold"></ng-icon> {{formSubmit ? 'Saving' : 'Save'}} {{module}}
+                                </button>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </app-ui-card>
+
+        </div>
+    </div>
+
+</div>

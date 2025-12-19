@@ -1,0 +1,82 @@
+<div class="modal-header">
+    <h4 class="modal-title">{{ title }}</h4>
+    <button type="button" class="btn-close" (click)="close()"></button>
+</div>
+
+<div class="modal-body">
+    <div class="card-header border-light justify-content-between">
+        <div class="d-flex gap-2" >
+            <div class="app-search" id="searchTab">
+                <input [(ngModel)]="searchText" type="search" class="form-control"
+                       [placeholder]="'Search User'">
+                <lucide-angular [img]="LucideSearch" class="app-search-icon text-muted"/>
+            </div>
+            <div class="app-search" id="searchButtonTab">
+                <button type="button" class="btn btn-success" (click)="onSearchChange()">
+                    <span>Search</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive mt-2">
+        <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+            <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+            <tr class="text-uppercase fs-xxs">
+                <th sortable="name">Full Name</th>
+                <th sortable="name">Account No.</th>
+                <th sortable="name">Meter No</th>
+            </tr>
+            </thead>
+            <tbody>
+                @if (total > 0) {
+                    @for ( data of datas; track data.id) {
+                        <tr (click)="select(data)"  style="cursor: pointer">
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="avatar avatar-sm d-flex align-items-center justify-content-center bg-light rounded-circle">
+                                        <ng-icon name="tablerUser" class="fs-4 text-muted"></ng-icon>
+                                    </div>
+                                    <div>
+                                        <h5 class="fs-base mb-0">{{ data.acctName }}</h5>
+                                        <p class="text-muted fs-xs mb-0">{{buildAddress(data)}}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ data.acctNo }}</td>
+                            <td>{{ data.meterNo }}</td>
+                        </tr>
+                    }
+                } @else {
+                    <tr class="no-results">
+                        <td colspan="7" class="text-center text-muted py-3">Nothing found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer border-0 align-content-center mt-2"  >
+        @if (total > 0) {
+            <div class="d-flex justify-content-center pagination-boxed align-items-center">
+                <ngb-pagination
+                    [collectionSize]="total"
+                    [(page)]="page"
+                    [pageSize]="pageSize"
+                    [maxSize]="5"
+                    [rotate]="true"
+                    (pageChange)="loadData()">
+                    <ng-template ngbPaginationPrevious>
+                        <ng-icon name="tablerChevronLeft"/>
+                    </ng-template>
+                    <ng-template ngbPaginationNext>
+                        <ng-icon name="tablerChevronRight"/>
+                    </ng-template>
+                </ngb-pagination>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-light" (click)="close()">Cancel</button>
+</div>
